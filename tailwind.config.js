@@ -8,29 +8,38 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: {
-          50: '#fff7ed',
-          100: '#ffedd5',
-          200: '#fed7aa',
-          300: '#fdba74',
-          400: '#fb923c',
-          500: '#f97316',
-          600: '#ea580c',
-          700: '#c2410c',
-          800: '#9a3412',
-          900: '#7c2d12',
-        },
-        dark: {
-          50: '#2a2a2a',
-          100: '#1f1f1f',
-          200: '#1a1a1a',
-          300: '#151515',
-          400: '#101010',
-          500: '#0a0a0a',
-        },
+        // Background surfaces
+        'bg-marketing': 'var(--bg-marketing)',
+        'bg-panel': 'var(--bg-panel)',
+        'bg-elevated': 'var(--bg-elevated)',
+        'bg-hover': 'var(--bg-hover)',
+        
+        // Text hierarchy
+        'text-primary': 'var(--text-primary)',
+        'text-secondary': 'var(--text-secondary)',
+        'text-tertiary': 'var(--text-tertiary)',
+        'text-quaternary': 'var(--text-quaternary)',
+        
+        // Brand accent
+        'accent': 'var(--accent)',
+        'accent-hover': 'var(--accent-hover)',
+        'accent-muted': 'var(--accent-muted)',
+        
+        // Borders
+        'border-subtle': 'var(--border-subtle)',
+        'border-standard': 'var(--border-standard)',
+        'border-strong': 'var(--border-strong)',
+      },
+      fontFamily: {
+        sans: ['Geist Sans', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        mono: ['Geist Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+      },
+      letterSpacing: {
+        'tighter': '-0.05em',
+        'tight': '-0.03em',
       },
       animation: {
-        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'fade-in': 'fadeIn 0.4s ease-out',
       },
     },
   },

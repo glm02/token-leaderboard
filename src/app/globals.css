@@ -3,77 +3,165 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 255, 255, 255;
-  --background-start-rgb: 15, 15, 15;
-  --background-end-rgb: 25, 25, 25;
+  /* Dark mode surfaces - Linear inspired */
+  --bg-marketing: #08090a;
+  --bg-panel: #0f1011;
+  --bg-elevated: #191a1b;
+  --bg-hover: #28282c;
+  
+  /* Text hierarchy */
+  --text-primary: #f7f8f8;
+  --text-secondary: #d0d6e0;
+  --text-tertiary: #8a8f98;
+  --text-quaternary: #62666d;
+  
+  /* Brand accent - Orange (keeping your brand) */
+  --accent: #f97316;
+  --accent-hover: #fb923c;
+  --accent-muted: rgba(249, 115, 22, 0.1);
+  
+  /* Borders - semi-transparent white like Linear */
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --border-standard: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.12);
+}
+
+* {
+  font-feature-settings: "cv01", "ss03", "liga";
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      180deg,
-      rgb(var(--background-start-rgb)) 0%,
-      rgb(var(--background-end-rgb)) 100%
-    );
-  min-height: 100vh;
+  background: var(--bg-marketing);
+  color: var(--text-primary);
+  font-feature-settings: "cv01", "ss03", "liga";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-  
-  .animate-fade-in {
-    animation: fadeIn 0.5s ease-in-out;
-  }
-  
-  .animate-slide-up {
-    animation: slideUp 0.6s ease-out;
-  }
-  
-  .glow-orange {
-    box-shadow: 0 0 20px rgba(249, 115, 22, 0.3);
-  }
-  
-  .glow-orange-hover:hover {
-    box-shadow: 0 0 30px rgba(249, 115, 22, 0.5);
-  }
+/* Typography compression - Vercel style */
+.text-display {
+  letter-spacing: -0.05em;
+  line-height: 1;
 }
 
+.text-heading {
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.text-body-tight {
+  letter-spacing: -0.01em;
+}
+
+/* Shadow-as-border technique - Vercel style */
+.border-shadow {
+  box-shadow: 0px 0px 0px 1px var(--border-standard);
+}
+
+.border-shadow-subtle {
+  box-shadow: 0px 0px 0px 1px var(--border-subtle);
+}
+
+/* Card elevation - Linear style */
+.card-elevated {
+  background: var(--bg-elevated);
+  box-shadow: 
+    0px 0px 0px 1px var(--border-standard),
+    0px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.card-elevated:hover {
+  background: var(--bg-hover);
+  box-shadow: 
+    0px 0px 0px 1px var(--border-strong),
+    0px 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Animations */
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out;
 }
 
-/* Custom scrollbar */
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--bg-panel);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(249, 115, 22, 0.5);
+  background: var(--border-strong);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(249, 115, 22, 0.7);
+  background: var(--text-quaternary);
+}
+
+/* Focus states */
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Button base */
+.btn {
+  transition: all 0.15s ease;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text-secondary);
+  padding: 8px 16px;
+  border-radius: 6px;
+  box-shadow: 0px 0px 0px 1px var(--border-standard);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+}
+
+/* Input base */
+.input {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-standard);
+  border-radius: 6px;
+  padding: 10px 14px;
+  color: var(--text-primary);
+  font-size: 14px;
+  transition: all 0.15s ease;
+}
+
+.input:focus {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-muted);
+}
+
+.input::placeholder {
+  color: var(--text-quaternary);
 }

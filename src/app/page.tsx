@@ -37,7 +37,7 @@ export default function Home() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-pulse text-orange-500 text-2xl">Loading...</div>
+        <div className="text-text-tertiary text-sm">Chargement...</div>
       </div>
     )
   }
@@ -45,11 +45,11 @@ export default function Home() {
   return (
     <main className="min-h-screen">
       {/* Header */}
-      <header className="border-b border-white/10 backdrop-blur-sm sticky top-0 z-50 bg-dark-400/80">
-        <div className="container mx-auto px-4 py-4 flex justify-between items-center">
+      <header className="sticky top-0 z-50 border-b border-border-subtle bg-bg-panel/80 backdrop-blur-xl">
+        <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="text-3xl">🏆</div>
-            <h1 className="text-2xl font-bold bg-gradient-to-r from-orange-400 to-orange-600 bg-clip-text text-transparent">
+            <div className="text-2xl">🏆</div>
+            <h1 className="text-heading text-lg font-semibold text-text-primary">
               Token Leaderboard
             </h1>
           </div>
@@ -61,16 +61,16 @@ export default function Home() {
                   <img
                     src={user.user_metadata.avatar_url}
                     alt="avatar"
-                    className="w-10 h-10 rounded-full border-2 border-orange-500"
+                    className="w-8 h-8 rounded-full border-shadow"
                   />
                 )}
-                <span className="text-gray-300 font-medium">
+                <span className="text-sm text-text-secondary font-medium">
                   {user.user_metadata.user_name}
                 </span>
               </div>
               <button
                 onClick={handleLogout}
-                className="px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg transition text-sm"
+                className="btn btn-ghost text-xs"
               >
                 Déconnexion
               </button>
@@ -78,7 +78,7 @@ export default function Home() {
           ) : (
             <button
               onClick={handleLogin}
-              className="px-6 py-2.5 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-semibold rounded-lg transition glow-orange-hover"
+              className="btn btn-primary"
             >
               Se connecter avec GitHub
             </button>
@@ -90,7 +90,7 @@ export default function Home() {
       {!user && <Hero onLogin={handleLogin} />}
 
       {/* Main Content */}
-      <div className="container mx-auto px-4 py-12">
+      <div className="max-w-[1200px] mx-auto px-6 py-12">
         {user && <UserPanel user={user} />}
         
         <div className="animate-fade-in">
@@ -99,9 +99,11 @@ export default function Home() {
       </div>
 
       {/* Footer */}
-      <footer className="border-t border-white/10 mt-20 py-8">
-        <div className="container mx-auto px-4 text-center text-gray-500 text-sm">
-          <p>Powered by OpenRouter API • Built with Next.js & Supabase</p>
+      <footer className="border-t border-border-subtle mt-20 py-8">
+        <div className="max-w-[1200px] mx-auto px-6 text-center">
+          <p className="text-text-tertiary text-xs">
+            Propulsé par OpenRouter API • Construit avec Next.js & Supabase
+          </p>
         </div>
       </footer>
     </main>
