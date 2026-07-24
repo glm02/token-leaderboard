@@ -64,7 +64,7 @@ export default function Footer() {
         {/* Bottom */}
         <div className="border-t border-[rgba(214,235,253,0.14)] pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-body-tight text-[#5c5c5c] text-sm">
-            © 2026 Token Leaderboard. Tous droits réservés.
+            © 2026 TrustVibeCoders. Tous droits réservés.
           </p>
           <div className="flex items-center gap-6">
             <span className="text-body-tight text-[#5c5c5c] text-sm">
