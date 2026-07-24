@@ -43,28 +43,24 @@ export default function Leaderboard() {
 
   const getRankStyle = (rank: number) => {
     if (rank === 1) return {
-      bg: 'bg-gradient-to-r from-yellow-500/10 to-accent/10',
-      border: 'border-yellow-500/30',
-      badge: 'bg-yellow-500 text-black',
-      icon: '🥇'
+      bg: 'bg-[#111111]',
+      border: 'border-[rgba(255,128,31,0.4)]',
+      glow: true,
     }
     if (rank === 2) return {
-      bg: 'bg-bg-elevated',
-      border: 'border-gray-400/30',
-      badge: 'bg-gray-400 text-black',
-      icon: '🥈'
+      bg: 'bg-[#0d0d0d]',
+      border: 'border-[rgba(214,235,253,0.25)]',
+      glow: false,
     }
     if (rank === 3) return {
-      bg: 'bg-bg-elevated',
-      border: 'border-orange-700/30',
-      badge: 'bg-orange-700 text-white',
-      icon: '🥉'
+      bg: 'bg-[#0d0d0d]',
+      border: 'border-[rgba(214,235,253,0.19)]',
+      glow: false,
     }
     return {
-      bg: 'bg-bg-elevated',
-      border: 'border-border-standard',
-      badge: 'bg-bg-hover text-text-secondary',
-      icon: null
+      bg: 'bg-[#0a0a0a]',
+      border: 'border-[rgba(214,235,253,0.14)]',
+      glow: false,
     }
   }
 
@@ -106,8 +102,8 @@ export default function Leaderboard() {
             Les devs qui consomment le plus de tokens
           </p>
         </div>
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-full border-shadow-subtle bg-bg-elevated">
-          <div className="w-1.5 h-1.5 rounded-full bg-accent" />
+        <div className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-[rgba(214,235,253,0.19)] bg-[#0a0a0a]">
+          <div className="w-1.5 h-1.5 rounded-full bg-[#ff801f]" />
           <span className="text-xs text-text-secondary font-medium">
             {users.length} participants
           </span>
@@ -123,15 +119,16 @@ export default function Leaderboard() {
           return (
             <div
               key={user.id}
-              className={`relative overflow-hidden rounded-lg border ${style.border} ${style.bg} transition-all hover:scale-[1.01]`}
+              className={`relative overflow-hidden rounded-2xl border ${style.border} ${style.bg} transition-all duration-200 hover:border-[rgba(214,235,253,0.25)]`}
               style={{ animationDelay: `${index * 50}ms` }}
             >
-              <div className="flex items-center gap-4 p-4">
+              <div className="flex items-center gap-4 p-5">
                 {/* Rank */}
-                <div className="flex-shrink-0 w-12 text-center">
-                  {style.icon ? (
-                    <span className="text-2xl">{style.icon}</span>
-                  ) : (
+                <div className="flex-shrink-0 w-10 text-center">
+                  {rank === 1 && <span className="text-xl">🥇</span>}
+                  {rank === 2 && <span className="text-xl">🥈</span>}
+                  {rank === 3 && <span className="text-xl">🥉</span>}
+                  {rank > 3 && (
                     <span className="text-text-tertiary text-sm font-medium">
                       #{rank}
                     </span>
@@ -142,7 +139,7 @@ export default function Leaderboard() {
                 <img
                   src={user.github_avatar_url}
                   alt={user.github_username}
-                  className="w-12 h-12 rounded-full border-shadow"
+                  className="w-11 h-11 rounded-full border border-[rgba(214,235,253,0.19)]"
                 />
 
                 {/* User info */}
@@ -157,7 +154,7 @@ export default function Leaderboard() {
 
                 {/* Stats */}
                 <div className="text-right">
-                  <div className="text-display text-2xl font-semibold text-accent">
+                  <div className="text-display text-2xl font-semibold text-[#ff801f]">
                     {formatTokens(user.total_tokens)}
                   </div>
                   <div className="text-xs text-text-tertiary mt-0.5">
@@ -166,9 +163,9 @@ export default function Leaderboard() {
                 </div>
               </div>
 
-              {/* Glow effect for top 3 */}
-              {rank <= 3 && (
-                <div className="absolute inset-0 bg-gradient-to-r from-accent/5 to-transparent pointer-events-none" />
+              {/* Glow effect for #1 */}
+              {style.glow && (
+                <div className="absolute inset-0 bg-gradient-to-r from-[#ff801f]/5 to-transparent pointer-events-none" />
               )}
             </div>
           )
