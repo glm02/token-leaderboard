@@ -8,7 +8,7 @@ export default function Footer() {
             <div className="flex items-center gap-3 mb-4">
               <div className="text-2xl">🏆</div>
               <h3 className="text-heading text-lg font-semibold text-[#f0f0f0]">
-                Token Leaderboard
+                TrustVibeCoders
               </h3>
             </div>
             <p className="text-body-tight text-[#a1a4a5] max-w-md">

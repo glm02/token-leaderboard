@@ -3,7 +3,7 @@ import { GeistSans } from 'geist/font/sans'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Token Leaderboard - Classement des devs qui consomment le plus de tokens',
+  title: 'TrustVibeCoders - Classement des devs qui consomment le plus de tokens',
   description: 'Découvre qui consomme le plus de tokens IA via OpenRouter. Classement en temps réel des développeurs les plus actifs.',
 }
 
